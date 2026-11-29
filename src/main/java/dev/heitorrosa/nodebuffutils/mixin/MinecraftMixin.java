@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.heitorrosa.nodebuffutils.NodebuffUtilsConfig;
+import dev.heitorrosa.nodebuffutils.client.NodeBuffKeys;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,5 +39,13 @@ public class MinecraftMixin {
         if (!NodebuffUtilsConfig.itemUsePriority || !this.gameMode.isDestroying()) {
             this.startUseItem();
         }
+    }
+
+    @ModifyExpressionValue(
+        method = "handleKeybinds",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;hasControlDown()Z")
+    )
+    private boolean nodebuffutils$dropStackModifier(final boolean original) {
+        return NodeBuffKeys.DROP_STACK_MODIFIER.isDown();
     }
 }
