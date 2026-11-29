@@ -50,12 +50,21 @@ public class NodebuffUtilsScreen extends Screen {
                 NodebuffUtilsConfig.save();
             })
             .build();
+        Checkbox clickOnDown = Checkbox.builder(Component.translatable("screen.nodebuffutils.click_on_down"), this.font)
+            .pos(this.width / 2 - 155, this.height / 2 + 72)
+            .selected(NodebuffUtilsConfig.clickOnDown)
+            .onValueChange((checkbox, value) -> {
+                NodebuffUtilsConfig.clickOnDown = value;
+                NodebuffUtilsConfig.save();
+            })
+            .build();
         this.addRenderableWidget(eating);
         this.addRenderableWidget(priority);
         this.addRenderableWidget(dropCarried);
         this.addRenderableWidget(hideStatusEffects);
+        this.addRenderableWidget(clickOnDown);
         this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> this.onClose())
-            .bounds(this.width / 2 - 100, this.height / 2 + 72, 200, 20)
+            .bounds(this.width / 2 - 100, this.height / 2 + 100, 200, 20)
             .build());
     }
 

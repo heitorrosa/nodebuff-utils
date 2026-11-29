@@ -9,7 +9,8 @@
     "InventoryCloseMixin",
     "HudEffectsMixin",
     "InventoryEffectsMixin",
-    "LockDropMixin"
+    "LockDropMixin",
+    "ClickDownMixin"
   ],
   "injectors": {
     "defaultRequire": 1
