@@ -21,6 +21,7 @@ repositories {
 dependencies {
     minecraft("com.mojang:minecraft:26.3")
     implementation("net.fabricmc:fabric-loader:0.19.3")
+    implementation("net.fabricmc.fabric-api:fabric-api:0.166.2+26.3")
     compileOnly("com.terraformersmc:modmenu:21.0.0")
 }
 

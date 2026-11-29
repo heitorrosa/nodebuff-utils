@@ -8,5 +8,6 @@ public class NodebuffUtilsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         NodebuffUtilsConfig.load();
+        LockCommands.register();
     }
 }

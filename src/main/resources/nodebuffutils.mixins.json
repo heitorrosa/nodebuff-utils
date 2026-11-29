@@ -8,7 +8,8 @@
     "LocalPlayerAccessor",
     "InventoryCloseMixin",
     "HudEffectsMixin",
-    "InventoryEffectsMixin"
+    "InventoryEffectsMixin",
+    "LockDropMixin"
   ],
   "injectors": {
     "defaultRequire": 1
