@@ -9,6 +9,7 @@ public class NodebuffUtilsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         NodebuffUtilsConfig.load();
+        SdlDedupePatch.apply();
         LockCommands.register();
         KeyMappingHelper.registerKeyMapping(NodeBuffKeys.DROP_STACK_MODIFIER);
     }
