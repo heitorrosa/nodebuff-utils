@@ -19,14 +19,15 @@ public class ClickDownMixin {
 
     private boolean nodebuffutils$prevAttackDown;
 
-    @Redirect(method = "handleKeybinds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;consumeClick()Z"))
+    @Redirect(method = "handleKeybinds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;consumeClick()Z", ordinal = 11))
     private boolean nodebuffutils$clickOnDown(KeyMapping instance) {
-        boolean down = instance.isDown();
-        if (NodebuffUtilsConfig.clickOnDown && instance == this.options.keyAttack) {
-            boolean edge = down && !this.nodebuffutils$prevAttackDown;
+        boolean vanilla = instance.consumeClick();
+        if (instance == this.options.keyAttack) {
+            boolean down = instance.isDown();
+            boolean edge = NodebuffUtilsConfig.clickOnDown && down && !this.nodebuffutils$prevAttackDown;
             this.nodebuffutils$prevAttackDown = down;
-            return edge;
+            return vanilla || edge;
         }
-        return instance.consumeClick();
+        return vanilla;
     }
 }
