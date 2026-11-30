@@ -52,6 +52,7 @@ public final class SdlDedupePatch {
                 log("VirtualProtect(RWX) failed; skipping dedupe patch");
                 return;
             }
+            // shortcut: global (not tag-aware) - RAWMOUSE.ulExtraInformation is not visible at this site; benign since hardware never re-sends DOWN while held, upgrade only if a tag-visible patch site is found.
             target.write(0, NOP6, 0, NOP6.length);
             Kernel32.INSTANCE.FlushInstructionCache(
                     Kernel32.INSTANCE.GetCurrentProcess(), target, NOP6.length);
